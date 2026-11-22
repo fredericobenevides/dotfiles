@@ -9,6 +9,7 @@ Item {
     readonly property int iconSize: 15
     property bool hovered: false
     property var modal
+    property var targetScreen
 
     implicitWidth: bg.width
     implicitHeight: bg.height
@@ -46,6 +47,8 @@ Item {
                 if (!root.modal)
                     return ;
 
+                if (root.targetScreen)
+                    root.modal.targetScreen = root.targetScreen;
                 root.modal.fontScale = root.fontScale;
                 root.modal.visible = !root.modal.visible;
                 if (root.modal.visible && root.modal.open)

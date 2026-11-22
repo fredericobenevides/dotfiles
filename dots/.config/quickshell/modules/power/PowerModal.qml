@@ -3,13 +3,17 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import qs.modules.power
 import qs.theme
 
 PanelWindow {
     id: powerMenu
 
     property real fontScale: 1.0
-    function execute(action) {
+    property string pendingAction: ""
+    property var targetScreen: null
+
+    function performAction(action) {
         switch (action) {
         case "lock":
             actionProcess.command = ["sh", "-c", "pidof hyprlock || hyprlock"];
@@ -32,9 +36,33 @@ PanelWindow {
         powerMenu.visible = false;
     }
 
+    function requestAction(action) {
+        if (action === "logout" || action === "reboot" || action === "poweroff") {
+            pendingAction = action;
+            return ;
+        }
+
+        performAction(action);
+    }
+
+    function cancelConfirmation() {
+        pendingAction = "";
+        if (powerMenu.visible)
+            optionsList.forceActiveFocus();
+    }
+
+    function confirmAction(action) {
+        if (action !== pendingAction)
+            return ;
+
+        pendingAction = "";
+        performAction(action);
+    }
+
     focusable: true
 
     visible: false
+    screen: targetScreen
     anchors.top: true
     anchors.bottom: true
     anchors.left: true
@@ -43,6 +71,8 @@ PanelWindow {
     onVisibleChanged: {
         if (visible)
             optionsList.forceActiveFocus();
+        else
+            pendingAction = "";
 
     }
 
@@ -148,7 +178,7 @@ PanelWindow {
                 if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                     const option = optionsModel.get(currentIndex);
                     if (option)
-                        execute(option.action);
+                        requestAction(option.action);
 
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Escape) {
@@ -199,7 +229,7 @@ PanelWindow {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         optionsList.currentIndex = index;
-                        execute(model.action);
+                        requestAction(model.action);
                     }
                 }
 
@@ -207,6 +237,15 @@ PanelWindow {
 
         }
 
+    }
+
+    PowerActionDialog {
+        anchors.fill: parent
+        z: 10
+        action: powerMenu.pendingAction
+        fontScale: powerMenu.fontScale
+        onConfirmed: (action) => powerMenu.confirmAction(action)
+        onCancelled: powerMenu.cancelConfirmation()
     }
 
 }

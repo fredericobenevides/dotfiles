@@ -317,6 +317,7 @@ ShellRoot {
                         PowerButton {
                             modal: powerMenu
                             fontScale: topBar.fontScale
+                            targetScreen: topBar.modelData
                         }
 
                     }
@@ -441,7 +442,15 @@ ShellRoot {
     GlobalShortcut {
         name: "toggle-power"
         description: "Toggle power menu"
-        onPressed: shell.toggleMenu(powerMenu)
+        onPressed: {
+            const focusedMonitor = Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.monitor : null;
+            const focusedScreen = focusedMonitor ? Quickshell.screens.find(screen => screen.name === focusedMonitor.name) : null;
+            if (focusedScreen) {
+                powerMenu.targetScreen = focusedScreen;
+                powerMenu.fontScale = Theme.fontScaleForScreen(focusedScreen);
+            }
+            shell.toggleMenu(powerMenu);
+        }
     }
 
     GlobalShortcut {
