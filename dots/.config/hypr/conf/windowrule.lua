@@ -42,9 +42,9 @@ hl.window_rule({ name = "qs-kitty-update",      match = { title = "^qs-kitty-upd
 
 -- Workspace assignments
 hl.window_rule({ name = "code-workspace",       match = { class = "^code" },           workspace = "3" })
-hl.window_rule({ name = "spotify-workspace",    match = { class = "^spotify" },        workspace = "6" })
-hl.window_rule({ name = "steam-workspace",      match = { class = "steam" },           workspace = "6 silent" })
-hl.window_rule({ name = "steam-app-workspace",  match = { class = "^steam_app_.*" },   workspace = "6 silent" })
+hl.window_rule({ name = "spotify-workspace",    match = { class = "^spotify" },        workspace = "4" })
+hl.window_rule({ name = "steam-workspace",      match = { class = "steam" },           workspace = "4 silent" })
+hl.window_rule({ name = "steam-app-workspace",  match = { class = "^steam_app_.*" },   workspace = "4 silent" })
 
 -- Steam rules
 hl.window_rule({ name = "steam-opacity",        match = { class = "steam" },                              opacity = "0.80 0.80" })
