@@ -100,7 +100,7 @@ plugins=(brew bundler docker docker-compose flutter gem git kubectl node npm oc 
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-export PATH=$HOME/bin:/usr/local/bin:$PATH
+export PATH="$HOME/bin:/usr/local/bin:$PATH"
 
 
 export EDITOR='emacs'
@@ -157,12 +157,12 @@ fi
 
 
 ### GOLANG
-export PATH="$PATH:$HOME/go/bin"
+export PATH="$HOME/go/bin:$PATH"
 
 
 
 ### FZF
-export PATH="$PATH:$HOME/.fzf/bin"
+export PATH="$HOME/.fzf/bin:$PATH"
 export MANPATH="$MANPATH:$HOME/.fzf/man"
 source "$HOME/.fzf/shell/completion.zsh" 2> /dev/null
 source "$HOME/.fzf/shell/key-bindings.zsh"
@@ -174,7 +174,7 @@ export FZF_COMPLETION_TRIGGER='~~'
 
 
 ### IDEA
-export PATH="$PATH:$HOME/.idea/bin"
+export PATH="$HOME/.idea/bin:$PATH"
 
 
 
@@ -191,16 +191,17 @@ fi
 
 
 ### PYTHON
-export PATH="$PATH:$HOME/.venv/bin"
+export PATH="$HOME/.venv/bin:$PATH"
+eval "$(uv generate-shell-completion zsh)"
 
 
 
 
 ### RBENV
-export RBENV_ROOT="${HOME}/.rbenv"
+export RBENV_ROOT="$HOME/.rbenv"
 
-if [[ -d "${RBENV_ROOT}" ]]; then
-  export PATH="${RBENV_ROOT}/bin:${PATH}"
+if [[ -d "$RBENV_ROOT" ]]; then
+  export PATH="$RBENV_ROOT/bin:$PATH"
   eval "$(rbenv init -)"
 fi
 
@@ -216,7 +217,7 @@ fi
 
 ### SNAP
 if [[ -d /usr/lib/snapd ]]; then
-  export PATH="/var/lib/snapd/snap/bin:${PATH}"
+  export PATH="/var/lib/snapd/snap/bin:$PATH"
 fi
 
 
@@ -248,11 +249,11 @@ fi
 # Load dotfiles scripts
 export PATH="$HOME/.dotfiles/scripts:$PATH"
 
-
-
-
-# Load local scripts
+# Load .local_scripts
 export PATH="$HOME/.local_scripts:$PATH"
+
+# Load .local/bin
+export PATH="$HOME/.local/bin:$PATH"
 
 # Load oh-my-zsh
 source $ZSH/oh-my-zsh.sh
@@ -261,5 +262,3 @@ source $ZSH/oh-my-zsh.sh
 if [ -f $HOME/.zshrc.local ]; then
   source $HOME/.zshrc.local
 fi
-
-
