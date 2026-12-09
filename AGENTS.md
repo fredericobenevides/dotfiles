@@ -1,0 +1,7 @@
+# Repository guidance
+
+- This is a personal EndeavourOS/Arch Linux dotfiles and machine-setup repo, not a conventional app project. Canonical configuration files live under `dots/`; installation recipes are split by topic under `makefiles/` and included by the root `Makefile`.
+- The root `Makefile` default target is `all`, which runs `system`, `gui`, `tools`, `dev`, and `editors`. Prefer a narrower group (`make system`, `make gui`, `make tools`, `make dev`, `make editors`) or a specific recipe target when appropriate.
+- Setup targets are operational, not harmless build steps: they may use `sudo`, install packages, download/run installers, enable services, change group membership, link files into `$HOME`, or alter system configuration. In particular, `make system` includes `swap-all`, which creates and activates a 64G `/swapfile` and appends it to `/etc/fstab`. Inspect the relevant recipe before running it; do not run the default `make` just to validate code.
+- `DOTS_DIR` is `$(HOME)/.dotfiles/dots`; recipes generally link from there into the user's home/config directories. Some recipes remove existing config directories before linking, so check the specific `*-setup` implementation before execution.
+- There is no repository-wide test, lint, or build command configured. Changes to setup behavior should be checked against the relevant `makefiles/*.mk`; standalone scripts are under `scripts/` and `other/`.
