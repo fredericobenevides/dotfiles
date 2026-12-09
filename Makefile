@@ -27,6 +27,7 @@ include makefiles/rust.mk
 include makefiles/sdkman.mk
 include makefiles/swap.mk
 include makefiles/terraform.mk
+include makefiles/tmux.mk
 include makefiles/virtualbox.mk
 include makefiles/vscode.mk
 include makefiles/zsh.mk
@@ -38,7 +39,7 @@ system: swap-all pacman-all cloudflare-all
 gui: keyboard-all fonts-all hyprland-all quickshell-all cursor-all kitty-all \
      pacman-gui-all flatpak-gui-all
 
-tools: fzf-all git-all zsh-all
+tools: fzf-all git-all tmux-all zsh-all
 
 dev: sdkman-all clojure-all flutter-all go-all nodejs-all python-all rust-all \
 	 docker-all k8s-all gcloud-all aws-all terraform-all pacman-dev-all flatpak-dev-all
